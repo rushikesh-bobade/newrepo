@@ -15,7 +15,7 @@ An input string is valid if:
  
 
 Original
-Java
+C++
  **Example 1:** 
 
  **Input:**  s = "()"
@@ -55,29 +55,35 @@ Java
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 4 ms (beats 42.89%)  
-**Memory:** 42.6 MB (beats 88.35%)  
-**Submitted:** 2026-11-30T11:47:35.540Z  
+**Language:** C++  
+**Runtime:** 0 ms  
+**Memory:** 7.8 MB  
+**Submitted:** 2026-11-30T11:48:38.968Z  
 
-```java
+```cpp
+
 class Solution {
-    public boolean isValid(String s) {
-        Stack<Character> stack = new Stack<>();
+public:
+    bool isValid(string s) {
+        stack<char> st;
 
         for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
+            char ch = s[i];
 
+            // Opening brackets
             if (ch == '(' || ch == '{' || ch == '[') {
-                stack.push(ch);
-            } 
+                st.push(ch);
+            }
             else {
-                if (stack.isEmpty()) {
+                // No opening bracket available
+                if (st.empty()) {
                     return false;
                 }
 
-                char top = stack.pop();
+                char top = st.top();
+                st.pop();
 
+                // Check matching brackets
                 if (ch == ')' && top != '(') {
                     return false;
                 }
@@ -92,9 +98,9 @@ class Solution {
             }
         }
 
-        return stack.isEmpty();
+        return st.empty();
     }
-}
+};
 
 ```
 
