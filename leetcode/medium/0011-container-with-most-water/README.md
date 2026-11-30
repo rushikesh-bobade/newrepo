@@ -45,8 +45,8 @@ Output: 1
 
 **Language:** Python  
 **Runtime:** 60 ms (beats 39.09%)  
-**Memory:** 29.7 MB (beats 36.98%)  
-**Submitted:** 2026-11-30T11:51:09.873Z  
+**Memory:** 29.7 MB (beats 14.27%)  
+**Submitted:** 2026-11-30T11:51:51.434Z  
 
 ```py
 class Solution:
