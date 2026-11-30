@@ -56,9 +56,9 @@ C++
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.8 MB  
-**Submitted:** 2026-11-30T11:48:38.968Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 8.8 MB (beats 55.27%)  
+**Submitted:** 2026-11-30T11:48:43.024Z  
 
 ```cpp
 
