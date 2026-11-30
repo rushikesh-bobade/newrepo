@@ -29,25 +29,29 @@ Explanation: The subarray [5, 4, 1, 7, 8] has the largest sum 25.
 
 ## Solution
 
-**Language:** C#  
-**Runtime:** 0.23 s  
+**Language:** Java  
+**Runtime:** 0.43 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-30T15:04:29.957Z  
+**Submitted:** 2026-11-30T15:06:08.454Z  
 
-```cs
+```java
+
 class Solution {
-    public int maxSubarraySum(int[] arr) {
-        int currentSum = arr[0];
+    int maxSubarraySum(int[] arr) {
+        int currSum = arr[0];
         int maxSum = arr[0];
 
-        for (int i = 1; i < arr.Length; i++) {
-            currentSum = Math.Max(arr[i], currentSum + arr[i]);
-            maxSum = Math.Max(maxSum, currentSum);
+        for (int i = 1; i < arr.length; i++) {
+
+            currSum = Math.max(arr[i], currSum + arr[i]);
+
+            maxSum = Math.max(maxSum, currSum);
         }
 
         return maxSum;
     }
 }
+
 ```
 
 ---
