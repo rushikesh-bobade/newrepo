@@ -66,9 +66,9 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 ## Solution
 
 **Language:** c_cpp  
-**Runtime:** 0.06 s  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T19:53:20.383Z  
+**Submitted:** 2026-12-03T19:53:44.844Z  
 
 ```c_cpp
 
