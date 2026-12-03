@@ -46,9 +46,9 @@ Following the order of appearance in `order`, `"b"`, `"c"`, and `"a"` from `s` s
 ## Solution
 
 **Language:** Go  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 4.7 MB (beats 26.79%)  
-**Submitted:** 2026-12-03T18:08:35.371Z  
+**Runtime:** 0 ms  
+**Memory:** 4.6 MB  
+**Submitted:** 2026-12-03T18:08:28.668Z  
 
 ```go
 func customSortString(order string, s string) string {
