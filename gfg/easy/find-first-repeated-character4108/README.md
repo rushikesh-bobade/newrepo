@@ -31,31 +31,24 @@ Explanation: There is no repeated character.
 
 ## Solution
 
-**Language:** C++  
+**Language:** Python  
 **Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T20:23:23.941Z  
+**Submitted:** 2026-12-03T20:26:27.805Z  
 
-```cpp
+```py
 
-class Solution {
-public:
-    string firstRepChar(string s) {
-        bool seen[26] = {false};
+class Solution:
+    def firstRepChar(self, s):
+        seen = set()
 
-        for (char ch : s) {
-            int index = ch - 'a';
+        for ch in s:
+            if ch in seen:
+                return ch
 
-            if (seen[index]) {
-                return string(1, ch);
-            }
+            seen.add(ch)
 
-            seen[index] = true;
-        }
-
-        return "-1";
-    }
-};
+        return "-1"
 
 ```
 
