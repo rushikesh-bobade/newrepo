@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-Rust
+JavaScript
  **Example 1:** 
 
 ```
@@ -41,28 +41,31 @@ Output: "y"
 
 ## Solution
 
-**Language:** Rust  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 2.2 MB (beats 28.85%)  
-**Submitted:** 2026-12-03T18:12:24.573Z  
+**Language:** JavaScript  
+**Runtime:** 0 ms  
+**Memory:** 55.7 MB  
+**Submitted:** 2026-12-03T18:13:32.079Z  
 
-```rs
+```js
+/**
+ * @param {string} s
+ * @param {string} t
+ * @return {character}
+ */
 
-impl Solution {
-    pub fn find_the_difference(s: String, t: String) -> char {
-        let mut result: u8 = 0;
+var findTheDifference = function(s, t) {
+    let result = 0;
 
-        for ch in s.bytes() {
-            result ^= ch;
-        }
-
-        for ch in t.bytes() {
-            result ^= ch;
-        }
-
-        result as char
+    for (let ch of s) {
+        result ^= ch.charCodeAt(0);
     }
-}
+
+    for (let ch of t) {
+        result ^= ch.charCodeAt(0);
+    }
+
+    return String.fromCharCode(result);
+};
 
 ```
 
