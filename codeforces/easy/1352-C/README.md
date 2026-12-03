@@ -50,32 +50,33 @@ output
 
 ## Solution
 
-**Language:** Java  
+**Language:** C++  
 **Runtime:** 0 ms  
 **Memory:** 0 KB  
-**Submitted:** 2026-12-03T21:29:41.112Z  
+**Submitted:** 2026-12-03T21:30:42.892Z  
 
-```java
+```cpp
 
-import java.util.Scanner;
+#include <bits/stdc++.h>
+using namespace std;
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-        int t = sc.nextInt();
+    int t;
+    cin >> t;
 
-        while (t-- > 0) {
-            long n = sc.nextLong();
-            long k = sc.nextLong();
+    while (t--) {
+        long long n, k;
+        cin >> n >> k;
 
-            long answer = k + (k - 1) / (n - 1);
+        long long ans = k + (k - 1) / (n - 1);
 
-            System.out.println(answer);
-        }
-
-        sc.close();
+        cout << ans << '\n';
     }
+
+    return 0;
 }
 
 ```
