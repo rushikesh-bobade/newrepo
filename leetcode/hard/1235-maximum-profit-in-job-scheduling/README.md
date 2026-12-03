@@ -13,7 +13,7 @@ If you choose a job that ends at time `X` you will be able to start another job 
  
 
 Original
-TypeScript
+C++
  **Example 1:** 
 
 ```
@@ -52,54 +52,59 @@ Output: 6
 
 ## Solution
 
-**Language:** TypeScript  
-**Runtime:** 51 ms (beats 91.30%)  
-**Memory:** 87.7 MB (beats 21.74%)  
-**Submitted:** 2026-12-03T17:59:44.280Z  
+**Language:** C++  
+**Runtime:** 32 ms (beats 82.31%)  
+**Memory:** 77.1 MB (beats 92.07%)  
+**Submitted:** 2026-12-03T18:05:39.592Z  
 
-```ts
+```cpp
 
-function jobScheduling(
-    startTime: number[],
-    endTime: number[],
-    profit: number[]
-): number {
+class Solution {
+public:
+    int jobScheduling(vector<int>& startTime,
+                      vector<int>& endTime,
+                      vector<int>& profit) {
 
-    const n = startTime.length;
+        int n = startTime.size();
 
-    const jobs = startTime.map((start, i) => [
-        start,
-        endTime[i],
-        profit[i]
-    ]);
+        // Store {start, end, profit}
+        vector<array<int, 3>> jobs(n);
 
-    jobs.sort((a, b) => a[0] - b[0]);
-
-    const dp = new Array(n + 1).fill(0);
-
-    for (let i = n - 1; i >= 0; i--) {
-
-        let low = i + 1;
-        let high = n;
-
-        while (low < high) {
-            const mid = low + Math.floor((high - low) / 2);
-
-            if (jobs[mid][0] >= jobs[i][1]) {
-                high = mid;
-            } else {
-                low = mid + 1;
-            }
+        for (int i = 0; i < n; i++) {
+            jobs[i] = {startTime[i], endTime[i], profit[i]};
         }
 
-        const take = jobs[i][2] + dp[low];
-        const skip = dp[i + 1];
+        // Sort by starting time
+        sort(jobs.begin(), jobs.end());
 
-        dp[i] = Math.max(take, skip);
+        vector<int> dp(n + 1, 0);
+
+        for (int i = n - 1; i >= 0; i--) {
+
+            // Find next compatible job
+            int low = i + 1;
+            int high = n;
+
+            while (low < high) {
+                int mid = low + (high - low) / 2;
+
+                if (jobs[mid][0] >= jobs[i][1]) {
+                    high = mid;
+                } else {
+                    low = mid + 1;
+                }
+            }
+
+            // Take or skip current job
+            int take = jobs[i][2] + dp[low];
+            int skip = dp[i + 1];
+
+            dp[i] = max(take, skip);
+        }
+
+        return dp[0];
     }
-
-    return dp[0];
-}
+};
 
 ```
 
