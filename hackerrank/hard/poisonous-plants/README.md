@@ -39,87 +39,119 @@ $0 \le p[i] \le 10^9$
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 56 ms  
-**Memory:** 32.8 MB  
-**Submitted:** 2026-12-03T19:47:36.266Z  
+**Language:** Go  
+**Runtime:** N/A  
+**Memory:** N/A  
+**Submitted:** 2026-12-03T19:49:07.188Z  
 
-```java
-import java.io.*;
-import java.math.*;
-import java.security.*;
-import java.text.*;
-import java.util.*;
-import java.util.concurrent.*;
-import java.util.function.*;
-import java.util.regex.*;
-import java.util.stream.*;
-import static java.util.stream.Collectors.joining;
-import static java.util.stream.Collectors.toList;
+```go
+package main
 
-class Result {
+import (
+    "bufio"
+    "fmt"
+    "io"
+    "os"
+    "strconv"
+    "strings"
+)
 
-    /*
-     * Complete the 'poisonousPlants' function below.
-     *
-     * The function is expected to return an INTEGER.
-     * The function accepts INTEGER_ARRAY p as parameter.
-     */
+/*
+ * Complete the 'poisonousPlants' function below.
+ *
+ * The function is expected to return an INTEGER.
+ * The function accepts INTEGER_ARRAY p as parameter.
+ */
 
-  
-public static int poisonousPlants(List<Integer> p) {
+
+func poisonousPlants(p []int32) int32 {
 
     // Stack stores {pesticide, deathDay}
-    Stack<int[]> stack = new Stack<>();
-
-    int maxDays = 0;
-
-    for (int pesticide : p) {
-
-        int days = 0;
-
-        // Remove plants with pesticide >= current plant
-        while (!stack.isEmpty() &&
-               stack.peek()[0] >= pesticide) {
-
-            days = Math.max(days, stack.pop()[1]);
-        }
-
-        // If a smaller plant exists on the left,
-        // current plant dies one day after the
-        // latest popped plant's death day.
-        if (!stack.isEmpty()) {
-            days++;
-        }
-
-        maxDays = Math.max(maxDays, days);
-
-        stack.push(new int[]{pesticide, days});
+    type Plant struct {
+        pesticide int32
+        days      int32
     }
 
-    return maxDays;
+    stack := make([]Plant, 0)
+
+    var maxDays int32 = 0
+
+    for _, pesticide := range p {
+
+        var days int32 = 0
+
+        // Remove plants with pesticide >= current
+        for len(stack) > 0 &&
+            stack[len(stack)-1].pesticide >= pesticide {
+
+            top := stack[len(stack)-1]
+            days = max(days, top.days)
+
+            stack = stack[:len(stack)-1]
+        }
+
+        // Current plant dies if a smaller plant
+        // exists on its left
+        if len(stack) > 0 {
+            days++
+        }
+
+        maxDays = max(maxDays, days)
+
+        stack = append(stack, Plant{
+            pesticide: pesticide,
+            days:      days,
+        })
+    }
+
+    return maxDays
 }
 
+
+func main() {
+    reader := bufio.NewReaderSize(os.Stdin, 16 * 1024 * 1024)
+
+    stdout, err := os.Create(os.Getenv("OUTPUT_PATH"))
+    checkError(err)
+
+    defer stdout.Close()
+
+    writer := bufio.NewWriterSize(stdout, 16 * 1024 * 1024)
+
+    nTemp, err := strconv.ParseInt(strings.TrimSpace(readLine(reader)), 10, 64)
+    checkError(err)
+    n := int32(nTemp)
+
+    pTemp := strings.Split(strings.TrimSpace(readLine(reader)), " ")
+
+    var p []int32
+
+    for i := 0; i < int(n); i++ {
+        pItemTemp, err := strconv.ParseInt(pTemp[i], 10, 64)
+        checkError(err)
+        pItem := int32(pItemTemp)
+        p = append(p, pItem)
+    }
+
+    result := poisonousPlants(p)
+
+    fmt.Fprintf(writer, "%d\n", result)
+
+    writer.Flush()
 }
 
-public class Solution {
-    public static void main(String[] args) throws IOException {
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
+func readLine(reader *bufio.Reader) string {
+    str, _, err := reader.ReadLine()
+    if err == io.EOF {
+        return ""
+    }
 
-        int n = Integer.parseInt(bufferedReader.readLine().trim());
+    return strings.TrimRight(string(str), "\r\n")
+}
 
-        List<Integer> p = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
-            .map(Integer::parseInt)
-            .collect(toList());
-
-        int result = Result.poisonousPlants(p);
-
-        bufferedWriter.write(String.valueOf(result));
-        bufferedWriter.newLine();
-
-        bufferedReader.close();
-        bufferedWriter.close();
+func checkError(err error) {
+    if err != nil {
+        panic(err)
     }
 }
 
