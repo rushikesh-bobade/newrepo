@@ -13,7 +13,7 @@ Return  *any permutation of* `s` *that satisfies this property*.
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
  **Input:**  order = "cba", s = "abcd"
@@ -45,48 +45,37 @@ Following the order of appearance in `order`, `"b"`, `"c"`, and `"a"` from `s` s
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 96.08%)  
-**Memory:** 42.6 MB (beats 47.90%)  
-**Submitted:** 2026-12-03T18:00:40.782Z  
+**Language:** Python  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 19 MB (beats 90.84%)  
+**Submitted:** 2026-12-03T18:07:30.642Z  
 
-```java
+```py
 
-class Solution {
-    public String customSortString(String order, String s) {
+class Solution:
+    def customSortString(self, order: str, s: str) -> str:
 
-        // Store frequency of each character
-        int[] freq = new int[26];
+        # Count frequency of each character
+        freq = [0] * 26
 
-        for (char ch : s.toCharArray()) {
-            freq[ch - 'a']++;
-        }
+        for ch in s:
+            freq[ord(ch) - ord('a')] += 1
 
-        StringBuilder result = new StringBuilder();
+        result = []
 
-        // Append characters according to custom order
-        for (char ch : order.toCharArray()) {
+        # Add characters according to custom order
+        for ch in order:
+            index = ord(ch) - ord('a')
 
-            int index = ch - 'a';
+            result.append(ch * freq[index])
+            freq[index] = 0
 
-            while (freq[index] > 0) {
-                result.append(ch);
-                freq[index]--;
-            }
-        }
+        # Add remaining characters
+        for i in range(26):
+            if freq[i] > 0:
+                result.append(chr(i + ord('a')) * freq[i])
 
-        // Append remaining characters
-        for (int i = 0; i < 26; i++) {
-
-            while (freq[i] > 0) {
-                result.append((char) (i + 'a'));
-                freq[i]--;
-            }
-        }
-
-        return result.toString();
-    }
-}
+        return ''.join(result)
 
 ```
 
