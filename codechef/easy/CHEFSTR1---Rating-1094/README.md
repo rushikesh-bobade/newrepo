@@ -65,44 +65,23 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 
 ## Solution
 
-**Language:** c_cpp  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T19:54:05.845Z  
+**Submitted:** 2026-12-03T19:54:11.701Z  
 
-```c_cpp
+```java
+import java.util.*;
+import java.lang.*;
+import java.io.*;
 
-#include <bits/stdc++.h>
-using namespace std;
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		// your code goes here
 
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-
-    int T;
-    cin >> T;
-
-    while (T--) {
-        int N;
-        cin >> N;
-
-        long long ans = 0;
-        int prev, curr;
-
-        cin >> prev;
-
-        for (int i = 1; i < N; i++) {
-            cin >> curr;
-
-            ans += abs(curr - prev) - 1;
-
-            prev = curr;
-        }
-
-        cout << ans << "\n";
-    }
-
-    return 0;
+	}
 }
 
 ```
