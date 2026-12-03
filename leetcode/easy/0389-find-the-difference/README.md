@@ -13,7 +13,7 @@ Return the letter that was added to `t`.
  
 
 Original
-Java
+Rust
  **Example 1:** 
 
 ```
@@ -41,29 +41,26 @@ Output: "y"
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 99.85%)  
-**Memory:** 43.1 MB (beats 16.21%)  
-**Submitted:** 2026-12-03T18:09:50.625Z  
+**Language:** Rust  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 2.2 MB (beats 28.85%)  
+**Submitted:** 2026-12-03T18:12:24.573Z  
 
-```java
+```rs
 
-class Solution {
-    public char findTheDifference(String s, String t) {
+impl Solution {
+    pub fn find_the_difference(s: String, t: String) -> char {
+        let mut result: u8 = 0;
 
-        char result = 0;
-
-        // XOR all characters of s
-        for (char ch : s.toCharArray()) {
+        for ch in s.bytes() {
             result ^= ch;
         }
 
-        // XOR all characters of t
-        for (char ch : t.toCharArray()) {
+        for ch in t.bytes() {
             result ^= ch;
         }
 
-        return result;
+        result as char
     }
 }
 
