@@ -53,19 +53,30 @@ For each test case, print the maximum sum on a separate line.
 
 ## Solution
 
-**Language:** C++  
+**Language:** Kotlin  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T19:44:46.054Z  
+**Submitted:** 2026-12-03T19:46:08.019Z  
 
-```cpp
-#include <bits/stdc++.h>
-
-using namespace std;
-
-string ltrim(const string &);
-string rtrim(const string &);
-vector<string> split(const string &);
+```kt
+import java.io.*
+import java.math.*
+import java.security.*
+import java.text.*
+import java.util.*
+import java.util.concurrent.*
+import java.util.function.*
+import java.util.regex.*
+import java.util.stream.*
+import kotlin.collections.*
+import kotlin.comparisons.*
+import kotlin.io.*
+import kotlin.jvm.*
+import kotlin.jvm.functions.*
+import kotlin.jvm.internal.*
+import kotlin.ranges.*
+import kotlin.sequences.*
+import kotlin.text.*
 
 /*
  * Complete the 'cost' function below.
@@ -75,108 +86,43 @@ vector<string> split(const string &);
  */
 
 
-int cost(vector<int> B) {
+fun cost(B: Array<Int>): Int {
 
-    int n = B.size();
+    var low = 0
+    var high = 0
 
-    int low = 0;
-    int high = 0;
+    for (i in 1 until B.size) {
 
-    for (int i = 1; i < n; i++) {
-
-        int newLow = max(
+        val newLow = maxOf(
             low,
             high + B[i - 1] - 1
-        );
+        )
 
-        int newHigh = max(
+        val newHigh = maxOf(
             low + B[i] - 1,
-            high + abs(B[i] - B[i - 1])
-        );
+            high + kotlin.math.abs(B[i] - B[i - 1])
+        )
 
-        low = newLow;
-        high = newHigh;
+        low = newLow
+        high = newHigh
     }
 
-    return max(low, high);
+    return maxOf(low, high)
 }
 
 
-int main()
-{
-    ofstream fout(getenv("OUTPUT_PATH"));
+fun main(args: Array<String>) {
+    val t = readLine()!!.trim().toInt()
 
-    string t_temp;
-    getline(cin, t_temp);
+    for (tItr in 1..t) {
+        val n = readLine()!!.trim().toInt()
 
-    int t = stoi(ltrim(rtrim(t_temp)));
+        val B = readLine()!!.trimEnd().split(" ").map{ it.toInt() }.toTypedArray()
 
-    for (int t_itr = 0; t_itr < t; t_itr++) {
-        string n_temp;
-        getline(cin, n_temp);
+        val result = cost(B)
 
-        int n = stoi(ltrim(rtrim(n_temp)));
-
-        string B_temp_temp;
-        getline(cin, B_temp_temp);
-
-        vector<string> B_temp = split(rtrim(B_temp_temp));
-
-        vector<int> B(n);
-
-        for (int i = 0; i < n; i++) {
-            int B_item = stoi(B_temp[i]);
-
-            B[i] = B_item;
-        }
-
-        int result = cost(B);
-
-        fout << result << "\n";
+        println(result)
     }
-
-    fout.close();
-
-    return 0;
-}
-
-string ltrim(const string &str) {
-    string s(str);
-
-    s.erase(
-        s.begin(),
-        find_if(s.begin(), s.end(), not1(ptr_fun<int, int>(isspace)))
-    );
-
-    return s;
-}
-
-string rtrim(const string &str) {
-    string s(str);
-
-    s.erase(
-        find_if(s.rbegin(), s.rend(), not1(ptr_fun<int, int>(isspace))).base(),
-        s.end()
-    );
-
-    return s;
-}
-
-vector<string> split(const string &str) {
-    vector<string> tokens;
-
-    string::size_type start = 0;
-    string::size_type end = 0;
-
-    while ((end = str.find(" ", start)) != string::npos) {
-        tokens.push_back(str.substr(start, end - start));
-
-        start = end + 1;
-    }
-
-    tokens.push_back(str.substr(start));
-
-    return tokens;
 }
 
 ```
