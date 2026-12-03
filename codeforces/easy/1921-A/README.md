@@ -40,39 +40,40 @@ output
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 0 KB  
-**Submitted:** 2026-12-03T21:26:13.873Z  
+**Language:** C++  
+**Runtime:** 0 ms  
+**Memory:** 0 KB  
+**Submitted:** 2026-12-03T21:27:03.801Z  
 
-```java
+```cpp
 
-import java.util.Scanner;
+#include <bits/stdc++.h>
+using namespace std;
 
-public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-        int t = sc.nextInt();
+    int t;
+    cin >> t;
 
-        while (t-- > 0) {
-            int minX = Integer.MAX_VALUE;
-            int maxX = Integer.MIN_VALUE;
+    while (t--) {
+        int minX = INT_MAX;
+        int maxX = INT_MIN;
 
-            for (int i = 0; i < 4; i++) {
-                int x = sc.nextInt();
-                int y = sc.nextInt();
+        for (int i = 0; i < 4; i++) {
+            int x, y;
+            cin >> x >> y;
 
-                minX = Math.min(minX, x);
-                maxX = Math.max(maxX, x);
-            }
-
-            int side = maxX - minX;
-            System.out.println(side * side);
+            minX = min(minX, x);
+            maxX = max(maxX, x);
         }
 
-        sc.close();
+        int side = maxX - minX;
+        cout << side * side << '\n';
     }
+
+    return 0;
 }
 
 ```
