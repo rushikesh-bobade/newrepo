@@ -13,7 +13,7 @@ If you choose a job that ends at time `X` you will be able to start another job 
  
 
 Original
-C++
+Java
  **Example 1:** 
 
 ```
@@ -52,36 +52,29 @@ Output: 6
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 32 ms (beats 82.31%)  
-**Memory:** 77.1 MB (beats 92.07%)  
-**Submitted:** 2026-12-03T18:05:39.592Z  
+**Language:** Java  
+**Runtime:** 1 ms  
+**Memory:** 41.2 MB  
+**Submitted:** 2026-12-03T18:06:42.873Z  
 
-```cpp
-
+```java
 class Solution {
-public:
-    int jobScheduling(vector<int>& startTime,
-                      vector<int>& endTime,
-                      vector<int>& profit) {
+    public int jobScheduling(int[] startTime, int[] endTime, int[] profit) {
+        int n = startTime.length;
 
-        int n = startTime.size();
-
-        // Store {start, end, profit}
-        vector<array<int, 3>> jobs(n);
+        int[][] jobs = new int[n][3];
 
         for (int i = 0; i < n; i++) {
-            jobs[i] = {startTime[i], endTime[i], profit[i]};
+            jobs[i][0] = startTime[i];
+            jobs[i][1] = endTime[i];
+            jobs[i][2] = profit[i];
         }
 
-        // Sort by starting time
-        sort(jobs.begin(), jobs.end());
+        Arrays.sort(jobs, (a, b) -> Integer.compare(a[0], b[0]));
 
-        vector<int> dp(n + 1, 0);
+        int[] dp = new int[n + 1];
 
         for (int i = n - 1; i >= 0; i--) {
-
-            // Find next compatible job
             int low = i + 1;
             int high = n;
 
@@ -95,16 +88,15 @@ public:
                 }
             }
 
-            // Take or skip current job
             int take = jobs[i][2] + dp[low];
             int skip = dp[i + 1];
 
-            dp[i] = max(take, skip);
+            dp[i] = Math.max(take, skip);
         }
 
         return dp[0];
     }
-};
+}
 
 ```
 
