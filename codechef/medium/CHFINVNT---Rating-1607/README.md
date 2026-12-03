@@ -71,7 +71,7 @@ Output
 **Language:** Java  
 **Runtime:** 0.26 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T20:21:37.609Z  
+**Submitted:** 2026-12-03T20:21:57.182Z  
 
 ```java
 
