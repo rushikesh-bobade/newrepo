@@ -31,44 +31,63 @@ Explanation: s cannot be formed using dictionary[] words.
 
 ## Solution
 
-**Language:** JavaScript  
-**Runtime:** 0.12 s  
+**Language:** Java  
+**Runtime:** 0.14 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T20:24:11.109Z  
+**Submitted:** 2026-12-03T20:29:22.932Z  
 
-```js
+```java
+
+import java.util.*;
+
 class Solution {
-    wordBreak(s, dictionary) {
+
+    static class TrieNode {
+        TrieNode[] children = new TrieNode[26];
+        boolean isEnd;
+    }
+
+    public boolean wordBreak(String s, String[] dictionary) {
+
+        TrieNode root = new TrieNode();
+
         // Build Trie
-        const root = {};
+        for (String word : dictionary) {
+            TrieNode node = root;
 
-        for (const word of dictionary) {
-            let node = root;
+            for (char ch : word.toCharArray()) {
+                int idx = ch - 'a';
 
-            for (const ch of word) {
-                if (!node[ch]) {
-                    node[ch] = {};
+                if (node.children[idx] == null) {
+                    node.children[idx] = new TrieNode();
                 }
-                node = node[ch];
+
+                node = node.children[idx];
             }
 
             node.isEnd = true;
         }
 
-        const n = s.length;
-        const dp = new Array(n + 1).fill(false);
+        int n = s.length();
+        boolean[] dp = new boolean[n + 1];
+
         dp[0] = true;
 
-        // Dynamic Programming with Trie
-        for (let i = 0; i < n; i++) {
+        // DP + Trie traversal
+        for (int i = 0; i < n; i++) {
+
             if (!dp[i]) continue;
 
-            let node = root;
+            TrieNode node = root;
 
-            for (let j = i; j < n; j++) {
-                node = node[s[j]];
+            for (int j = i; j < n; j++) {
+                int idx = s.charAt(j) - 'a';
 
-                if (!node) break;
+                if (node.children[idx] == null) {
+                    break;
+                }
+
+                node = node.children[idx];
 
                 if (node.isEnd) {
                     dp[j + 1] = true;
@@ -81,6 +100,7 @@ class Solution {
         return dp[n];
     }
 }
+
 ```
 
 ---
