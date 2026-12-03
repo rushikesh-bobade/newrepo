@@ -13,7 +13,7 @@ Return  *any permutation of* `s` *that satisfies this property*.
  
 
 Original
-Python3
+Go
  **Example 1:** 
 
  **Input:**  order = "cba", s = "abcd"
@@ -45,38 +45,37 @@ Following the order of appearance in `order`, `"b"`, `"c"`, and `"a"` from `s` s
 
 ## Solution
 
-**Language:** Python  
+**Language:** Go  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 19 MB (beats 90.84%)  
-**Submitted:** 2026-12-03T18:07:30.642Z  
+**Memory:** 4.7 MB (beats 26.79%)  
+**Submitted:** 2026-12-03T18:08:35.371Z  
 
-```py
+```go
+func customSortString(order string, s string) string {
+    freq := make([]int, 26)
 
-class Solution:
-    def customSortString(self, order: str, s: str) -> str:
+    for _, ch := range s {
+        freq[ch-'a']++
+    }
 
-        # Count frequency of each character
-        freq = [0] * 26
+    var result strings.Builder
 
-        for ch in s:
-            freq[ord(ch) - ord('a')] += 1
+    for _, ch := range order {
+        for freq[ch-'a'] > 0 {
+            result.WriteRune(ch)
+            freq[ch-'a']--
+        }
+    }
 
-        result = []
+    for i := 0; i < 26; i++ {
+        for freq[i] > 0 {
+            result.WriteByte(byte(i) + 'a')
+            freq[i]--
+        }
+    }
 
-        # Add characters according to custom order
-        for ch in order:
-            index = ord(ch) - ord('a')
-
-            result.append(ch * freq[index])
-            freq[index] = 0
-
-        # Add remaining characters
-        for i in range(26):
-            if freq[i] > 0:
-                result.append(chr(i + ord('a')) * freq[i])
-
-        return ''.join(result)
-
+    return result.String()
+}
 ```
 
 ---
