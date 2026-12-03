@@ -42,9 +42,9 @@ Output: "y"
 ## Solution
 
 **Language:** JavaScript  
-**Runtime:** 0 ms  
-**Memory:** 55.7 MB  
-**Submitted:** 2026-12-03T18:13:32.079Z  
+**Runtime:** 1 ms (beats 93.99%)  
+**Memory:** 56.9 MB (beats 38.31%)  
+**Submitted:** 2026-12-03T18:13:37.191Z  
 
 ```js
 /**
