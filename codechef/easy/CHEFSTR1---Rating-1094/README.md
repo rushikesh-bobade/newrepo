@@ -65,44 +65,46 @@ Therefore, the answer is $1 + 1 + 1 = 3$
 
 ## Solution
 
-**Language:** c_cpp  
-**Runtime:** N/A  
+**Language:** Java  
+**Runtime:** 1.17 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T19:53:44.844Z  
+**Submitted:** 2026-12-03T19:55:17.403Z  
 
-```c_cpp
+```java
 
-#include <bits/stdc++.h>
-using namespace std;
+import java.util.*;
+import java.lang.*;
+import java.io.*;
 
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
+class Codechef {
+    public static void main(String[] args) throws java.lang.Exception {
 
-    int T;
-    cin >> T;
+        Scanner sc = new Scanner(System.in);
 
-    while (T--) {
-        int N;
-        cin >> N;
+        int T = sc.nextInt();
 
-        long long ans = 0;
-        int prev, curr;
+        while (T-- > 0) {
 
-        cin >> prev;
+            int N = sc.nextInt();
 
-        for (int i = 1; i < N; i++) {
-            cin >> curr;
+            long ans = 0;
 
-            ans += abs(curr - prev) - 1;
+            int prev = sc.nextInt();
 
-            prev = curr;
+            for (int i = 1; i < N; i++) {
+
+                int curr = sc.nextInt();
+
+                ans += Math.abs(curr - prev) - 1;
+
+                prev = curr;
+            }
+
+            System.out.println(ans);
         }
 
-        cout << ans << "\n";
+        sc.close();
     }
-
-    return 0;
 }
 
 ```
