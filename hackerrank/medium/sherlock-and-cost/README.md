@@ -54,9 +54,9 @@ For each test case, print the maximum sum on a separate line.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 8 ms  
-**Memory:** 8.8 MB  
-**Submitted:** 2026-12-03T19:44:34.472Z  
+**Runtime:** N/A  
+**Memory:** N/A  
+**Submitted:** 2026-12-03T19:44:46.054Z  
 
 ```cpp
 #include <bits/stdc++.h>
