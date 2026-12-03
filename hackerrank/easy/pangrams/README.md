@@ -42,54 +42,9 @@ Each character of $s$, $s[i] \in \{a-z, A-Z, \textit{space}\}$
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-03T19:42:58.503Z  
+**Submitted:** 2026-12-03T19:41:11.686Z  
 
 ```java
-import java.io.*;
-import java.math.*;
-import java.security.*;
-import java.text.*;
-import java.util.*;
-import java.util.concurrent.*;
-import java.util.function.*;
-import java.util.regex.*;
-import java.util.stream.*;
-import static java.util.stream.Collectors.joining;
-import static java.util.stream.Collectors.toList;
-
-
-class Result {
-
-    public static String pangrams(String s) {
-
-        boolean[] visited = new boolean[26];
-
-        for (char ch : s.toLowerCase().toCharArray()) {
-
-            if (ch >= 'a' && ch <= 'z') {
-                visited[ch - 'a'] = true;
-            }
-        }
-
-        for (boolean found : visited) {
-            if (!found) {
-                return "not pangram";
-            }
-        }
-
-        return "pangram";
-    }
-}
-
-public class Solution {
-    public static void main(String[] args) throws IOException {
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
-
-        String s = bufferedReader.readLine();
-
-        String result = Result.pangrams(s);
-
         bufferedWriter.write(result);
         bufferedWriter.newLine();
 
