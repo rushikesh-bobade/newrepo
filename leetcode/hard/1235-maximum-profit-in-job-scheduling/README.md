@@ -53,9 +53,9 @@ Output: 6
 ## Solution
 
 **Language:** TypeScript  
-**Runtime:** 0 ms  
-**Memory:** 55.6 MB  
-**Submitted:** 2026-12-03T17:59:32.201Z  
+**Runtime:** 51 ms (beats 91.30%)  
+**Memory:** 87.7 MB (beats 21.74%)  
+**Submitted:** 2026-12-03T17:59:44.280Z  
 
 ```ts
 
